@@ -1,6 +1,13 @@
-const whatsappUrl =
-  "https://wa.me/5551993461171?text=Ol%C3%A1!%20Quero%20conhecer%20melhor%20o%20LEDVision%20PRO.";
+const whatsappBase = "https://wa.me/5551993461171?text=";
+const whatsappDemoUrl =
+  whatsappBase + encodeURIComponent("Olá! Quero um piloto de 21 dias do LEDVision PRO para a minha empresa.");
+const emailUrl = "mailto:comercial@ivmsbrasil.com.br?subject=" + encodeURIComponent("LEDVision PRO");
+const whatsappUrl = whatsappBase + encodeURIComponent("Olá! Quero conhecer melhor o LEDVision PRO.");
 const appUrl = "https://led-vision-pro2.vercel.app/";
+
+function planUrl(planName: string) {
+  return whatsappBase + encodeURIComponent(`Olá! Tenho interesse no plano ${planName} do LEDVision PRO.`);
+}
 
 function ArrowIcon() {
   return (
@@ -18,30 +25,70 @@ function CheckIcon() {
   );
 }
 
-const capabilities = [
-  ["01", "Gestão comercial", "Clientes, oportunidades, pipeline, histórico e prioridades em uma única visão."],
-  ["02", "Engenharia de proposta", "Configuração técnica, comparação de modelos e geração de proposta estruturada."],
-  ["03", "Execução do follow-up", "Próximos contatos organizados, com mensagens preparadas para WhatsApp e e-mail."],
+const whiteLabelItems = [
+  ["Proposta em PDF", "Capa executiva, sumário clicável, configuração, investimento e condições com o logotipo e os dados da sua empresa."],
+  ["Contrato", "Gerado a partir da proposta aprovada, com a razão social e o CNPJ da sua empresa como contratada."],
+  ["Estudo do ponto e análise técnica", "Os documentos de apoio também saem com a sua marca, sem menção à plataforma."],
+];
+
+const verticals = ["Outdoor de rua urbana", "Rodovia e grande formato", "Indoor de alto fluxo", "Varejo com uso próprio"];
+
+const engineeringItems = [
+  ["Desenho da estrutura", "Vista frontal e lateral com cotas para painel em parede, pórtico, totem monólito com base de até 1,5 m e totem em mastro de 3 m ou 6 m."],
+  ["Passarela de inspeção", "Nos projetos outdoor, o desenho já prevê a passarela de 0,80 m para manutenção."],
+  ["Análise técnica", "Topologia de controle, carga elétrica, infraestrutura e pendências revisadas antes de a proposta sair."],
+  ["Eventos", "Trilha própria para locadoras e produtoras, com box truss P30 calculado pelas peças do catálogo."],
 ];
 
 const steps = [
-  ["01", "Registre", "Centralize cliente, necessidade, contexto e prazo da oportunidade."],
-  ["02", "Configure", "Transforme medidas e aplicação em uma solução técnica coerente."],
-  ["03", "Proponha", "Gere uma apresentação completa, com investimento e ficha técnica."],
-  ["04", "Acompanhe", "Conduza follow-ups, versões e próximos passos até a decisão."],
+  ["01", "Configure", "Medidas, aplicação, distância de visualização e pitch viram uma solução técnica coerente, com alternativas comparáveis."],
+  ["02", "Simule", "O painel aparece na foto do local do cliente, com brilho ajustado, e vira um vídeo curto para enviar pelo WhatsApp."],
+  ["03", "Comprove", "Viabilidade por tipo de mídia, DRE da negociação e nota do ponto mostram por que o investimento faz sentido."],
+  ["04", "Feche", "Proposta com a sua marca, negociação registrada e contrato gerado a partir da versão aprovada."],
 ];
 
 const featureList = [
-  "CRM especializado para vendas de LED",
-  "Dashboard executivo e alertas comerciais",
-  "Histórico de clientes, projetos e contatos",
+  "Proposta e documentos com a marca da sua empresa",
   "Configurador técnico por aplicação e pitch",
-  "Comparação entre modelos recomendados",
-  "Propostas completas e versionadas",
-  "Ficha técnica e investimento no mesmo fluxo",
-  "Contato por WhatsApp e e-mail",
-  "Registro operacional em Google Sheets",
-  "Portfólio, catálogo, Academy e suporte",
+  "Simulação do painel na foto do local",
+  "Vídeo animado da simulação para WhatsApp",
+  "Viabilidade e retorno por tipo de mídia",
+  "Ajuste comercial e DRE com valor por m²",
+  "Nota do ponto e pontos de interesse ao redor",
+  "Desenho estrutural com cotas",
+  "Contrato gerado a partir da proposta",
+  "Portfólio público com o endereço da sua empresa",
+  "CRM, pipeline e follow-up por WhatsApp e e-mail",
+  "Trilha própria para eventos com box truss",
+];
+
+const plans = [
+  {
+    name: "Piloto de 21 dias",
+    audience: "Para testar num projeto real da sua carteira",
+    price: "R$ 1.500",
+    note: "pagamento único",
+    features: ["Plataforma completa com a sua marca", "Até 15 projetos no período", "Valor abatido da implantação se você contratar"],
+    cta: "Quero o piloto",
+  },
+  {
+    name: "Plano Profissional",
+    audience: "Revendas e integradores com equipe comercial",
+    prefix: "a partir de",
+    price: "R$ 1.190",
+    note: "/mês",
+    features: ["5 usuários incluídos", "Implantação com a sua marca e o seu catálogo", "Todos os recursos da plataforma"],
+    highlight: true,
+    cta: "Quero este plano",
+  },
+  {
+    name: "Operação expandida",
+    audience: "Equipes maiores e operações com várias praças",
+    price: "Sob consulta",
+    note: "",
+    features: ["Mais usuários", "Catálogos maiores e integrações", "Treinamento e suporte ampliados"],
+    cta: "Falar com a equipe",
+  },
 ];
 
 export default function Home() {
@@ -52,10 +99,11 @@ export default function Home() {
           <img src="/ledvision-logo.png" alt="LED Vision Pro" />
         </a>
         <nav aria-label="Navegação principal">
-          <a href="#plataforma">Plataforma</a>
-          <a href="#comercial">Comercial</a>
-          <a href="#propostas">Propostas</a>
-          <a href="#experiencia">Experiência</a>
+          <a href="#marca">Sua marca</a>
+          <a href="#simulacao">Simulação</a>
+          <a href="#viabilidade">Viabilidade</a>
+          <a href="#engenharia">Engenharia</a>
+          <a href="#planos">Planos</a>
         </nav>
         <a className="header-cta" href={appUrl} target="_blank" rel="noreferrer">
           Acessar plataforma <ArrowIcon />
@@ -67,241 +115,195 @@ export default function Home() {
         <div className="hero-glow hero-glow-cyan" aria-hidden="true" />
         <div className="hero-glow hero-glow-orange" aria-hidden="true" />
         <div className="hero-copy">
-          <div className="eyebrow"><span /> Inteligência comercial para o mercado de LED</div>
-          <h1>Da oportunidade à proposta.<br /><em>Do follow-up à decisão.</em></h1>
+          <div className="eyebrow"><span /> Para revendas e integradores de painel de LED</div>
+          <h1>Sua proposta de LED, com a sua marca,<br /><em>pronta para fechar.</em></h1>
           <p>
-            O LEDVision PRO conecta CRM, configuração técnica, propostas e acompanhamento comercial em um fluxo criado para quem vende e especifica painéis de LED.
+            O LEDVision PRO monta a configuração técnica, simula o painel na fachada do cliente, mostra a viabilidade do investimento e entrega a proposta em PDF com o logotipo da sua empresa. Você compete com argumento, não só com preço.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href={whatsappUrl} target="_blank" rel="noreferrer">
-              Solicitar demonstração <ArrowIcon />
+            <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">
+              Pedir um piloto de 21 dias <ArrowIcon />
             </a>
-            <a className="button secondary" href="#plataforma">Conhecer a plataforma</a>
+            <a className="button secondary" href="#como-funciona">Ver como funciona</a>
           </div>
           <div className="hero-notes">
-            <span><CheckIcon /> Processo especializado</span>
-            <span><CheckIcon /> Ambiente integrado</span>
-            <span><CheckIcon /> Acesso pela web</span>
+            <span><CheckIcon /> Marca da sua empresa</span>
+            <span><CheckIcon /> Simulação na foto do local</span>
+            <span><CheckIcon /> Da proposta ao contrato</span>
           </div>
         </div>
 
-        <div className="hero-product" aria-label="Composição demonstrativa do Portal de Gestão">
-          <div className="product-note">Composição demonstrativa · dados anonimizados</div>
-          <div className="app-window hero-window">
-            <div className="app-topbar">
-              <div className="app-logo"><span>▣</span> LEDVision <b>PRO</b></div>
-              <div className="app-search">Buscar projeto, cliente ou proposta...</div>
-              <div className="app-avatar">AT</div>
-            </div>
-            <div className="app-shell">
-              <aside className="app-sidebar">
-                <small>GESTÃO</small>
-                <span className="selected">▦ Visão geral</span>
-                <span>◌ Comercial</span>
-                <span>◇ Projetos</span>
-                <span>▤ Propostas</span>
-                <span>◫ Portfólio</span>
-                <small>RECURSOS</small>
-                <span>◈ Academy</span>
-                <span>⌁ Suporte</span>
-              </aside>
-              <div className="portal-body">
-                <div className="portal-title">
-                  <div><small>PORTAL DE GESTÃO</small><h3>Visão geral</h3></div>
-                  <button>+ Novo projeto</button>
-                </div>
-                <div className="metric-cards">
-                  <article><small>PROPOSTAS ABERTAS</small><strong>12</strong><span>em acompanhamento</span></article>
-                  <article><small>EM NEGOCIAÇÃO</small><strong>07</strong><span>oportunidades</span></article>
-                  <article><small>FOLLOW-UPS</small><strong>04</strong><span>para esta semana</span></article>
-                </div>
-                <div className="portal-columns">
-                  <div className="attention-card">
-                    <div className="card-heading"><b>Prioridades comerciais</b><small>HOJE</small></div>
-                    {["Projeto outdoor · 24 m²", "Fachada comercial · P3", "Totem corporativo · P2.5"].map((item, index) => (
-                      <div className="attention-row" key={item}>
-                        <i className={`status-dot status-${index}`} /><span>{item}<small>{index === 0 ? "Proposta aguardando retorno" : index === 1 ? "Follow-up programado" : "Briefing em análise"}</small></span><b>↗</b>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="stage-card">
-                    <div className="card-heading"><b>Pipeline</b><small>RESUMO</small></div>
-                    {["Briefing", "Configuração", "Proposta", "Decisão"].map((stage, index) => (
-                      <div className="stage-row" key={stage}><span>{stage}</span><div><i style={{ width: `${84 - index * 14}%` }} /></div><b>{6-index}</b></div>
-                    ))}
-                  </div>
-                </div>
+        <div className="hero-product hero-proposal" aria-label="Composição demonstrativa de proposta com marca própria">
+          <div className="product-note">Composição demonstrativa · empresa fictícia</div>
+          <div className="wl-stack">
+            <div className="proposal-page wl-cover">
+              <div className="wl-brand"><span>IA</span> Integradora <b>Alfa</b></div>
+              <small>PROPOSTA TÉCNICO-COMERCIAL</small>
+              <h3>Painel de LED outdoor<br />para fachada comercial</h3>
+              <p>Projeto demonstrativo</p>
+              <div className="wl-toc">
+                {["Resumo executivo", "Solução recomendada", "Simulação no local", "Viabilidade", "Investimento"].map((item, index) => (
+                  <div key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}<i /></div>
+                ))}
               </div>
+              <footer><span>Integradora Alfa Ltda</span><b>01</b></footer>
+              <div className="demo-stamp" aria-hidden="true">DEMONSTRAÇÃO</div>
+            </div>
+            <div className="wl-badge">
+              <small>SEU LOGOTIPO, SUAS CORES</small>
+              <b>O cliente vê a sua empresa.</b>
             </div>
           </div>
         </div>
       </section>
 
       <div className="capability-strip" aria-label="Principais capacidades">
-        {['CRM', 'CONFIGURADOR', 'PROPOSTAS', 'FOLLOW-UP', 'PORTFÓLIO', 'INTEGRAÇÕES'].map((item) => <span key={item}>{item}</span>)}
+        {["MARCA PRÓPRIA", "SIMULAÇÃO", "VIABILIDADE", "NOTA DO PONTO", "ESTRUTURA", "CONTRATO"].map((item) => <span key={item}>{item}</span>)}
       </div>
 
-      <section className="section platform-intro" id="plataforma">
-        <div className="section-kicker">Uma plataforma especializada</div>
+      <section className="section platform-intro" id="marca">
+        <div className="section-kicker">Marca própria</div>
         <div className="intro-grid">
-          <h2>Venda de LED exige<br />mais do que um CRM.</h2>
+          <h2>A proposta sai com<br />o seu nome.</h2>
           <div>
-            <p>Uma oportunidade de painel de LED combina briefing, engenharia, investimento, comunicação e timing comercial. Quando essas partes ficam separadas, a operação perde contexto.</p>
-            <p>O LEDVision PRO organiza essa jornada sem tentar transformar seu trabalho em um ERP pesado.</p>
+            <p>Revenda que manda proposta com a marca de outra empresa ensina o cliente a procurar o fornecedor. No LEDVision PRO, cada empresa configura logotipo, cores, razão social, CNPJ e contatos uma vez, e todos os documentos saem com a sua identidade.</p>
+            <p>A plataforma fica nos bastidores. Na frente do cliente, quem aparece é você.</p>
           </div>
         </div>
         <div className="capability-cards">
-          {capabilities.map(([number, title, text]) => (
-            <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p><i>↗</i></article>
+          {whiteLabelItems.map(([title, text], index) => (
+            <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p><i>↗</i></article>
           ))}
         </div>
       </section>
 
-      <section className="showcase dark-showcase" id="comercial">
+      <section className="showcase dark-showcase" id="simulacao">
         <div className="showcase-copy">
-          <div className="section-kicker light">Gestão comercial</div>
-          <h2>O próximo movimento comercial fica visível.</h2>
-          <p>Veja propostas paradas, follow-ups pendentes, histórico de contatos e prioridades do pipeline antes que uma oportunidade se perca no silêncio.</p>
+          <div className="section-kicker light">Simulação no local</div>
+          <h2>O cliente vê o painel antes de comprar.</h2>
+          <p>Envie a foto da fachada, do salão ou do ponto de mídia. A plataforma posiciona o painel na escala certa, ajusta o brilho e gera um vídeo animado de 10 segundos, pronto para mandar pelo WhatsApp.</p>
           <ul>
-            <li><CheckIcon /> Indicadores e alertas comerciais</li>
-            <li><CheckIcon /> Filtros por etapa, responsável e status</li>
-            <li><CheckIcon /> Histórico centralizado por oportunidade</li>
-            <li><CheckIcon /> Ações rápidas para WhatsApp e e-mail</li>
+            <li><CheckIcon /> Painel em escala sobre a foto real</li>
+            <li><CheckIcon /> Brilho e intensidade de pixel ajustáveis</li>
+            <li><CheckIcon /> Vídeo de 10 segundos com link para compartilhar</li>
+            <li><CheckIcon /> A mesma imagem entra na proposta</li>
           </ul>
         </div>
-        <div className="crm-composition">
-          <div className="app-window crm-window">
-            <div className="app-topbar slim"><div className="app-logo"><span>▣</span> LEDVision <b>PRO</b></div><div className="app-avatar">AT</div></div>
-            <div className="crm-body">
-              <div className="crm-head"><div><small>GESTÃO COMERCIAL</small><h3>Pipeline e follow-ups</h3></div><button>+ Nova oportunidade</button></div>
-              <div className="crm-stats"><span><b>08</b> oportunidades</span><span><b>05</b> propostas ativas</span><span><b>03</b> contatos pendentes</span></div>
-              <div className="filter-row"><span className="active">Todos</span><span>Em análise</span><span>Proposta</span><span>Negociação</span><span>Fechamento</span></div>
-              <div className="crm-table">
-                <div className="table-head"><span>OPORTUNIDADE</span><span>ETAPA</span><span>PRÓXIMO PASSO</span><span>STATUS</span></div>
-                {[
-                  ["Painel outdoor · 24 m²", "Negociação", "Retorno em 2 dias", "Atenção"],
-                  ["Fachada varejo · P3", "Proposta", "Enviar revisão", "Em curso"],
-                  ["Totem corporativo", "Briefing", "Validar aplicação", "Novo"],
-                  ["Painel indoor · P2.5", "Decisão", "Contato programado", "Prioridade"],
-                ].map((row) => <div className="table-row" key={row[0]}>{row.map((cell, i) => <span key={cell} className={i === 3 ? "tag" : ""}>{cell}</span>)}</div>)}
-              </div>
+        <div className="sim-composition">
+          <div className="sim-photo" aria-label="Ilustração de fachada com painel simulado">
+            <div className="sim-building">
+              <div className="sim-windows">{Array.from({ length: 12 }).map((_, i) => <i key={i} />)}</div>
+              <div className="sim-panel"><span>SUA MENSAGEM AQUI</span></div>
+              <div className="sim-door" />
             </div>
+            <div className="sim-ground" />
+            <div className="sim-tag">Simulação na foto do local</div>
           </div>
-          <div className="contact-card">
-            <div className="contact-head"><span>Contato com cliente</span><b>×</b></div>
-            <div className="channel-tabs"><span className="active">WhatsApp</span><span>E-mail</span></div>
-            <label>MODELO DE MENSAGEM</label>
-            <div className="select-fake">Follow-up de proposta <span>⌄</span></div>
-            <label>MENSAGEM</label>
-            <div className="message-fake">Olá, tudo bem? Estou acompanhando a proposta do seu projeto de painel de LED. Posso ajudar em algum ponto da análise?</div>
-            <button>Abrir no WhatsApp <ArrowIcon /></button>
+          <div className="sim-video-card">
+            <div className="sim-play">▶</div>
+            <div><small>SIMULAÇÃO ANIMADA</small><b>Vídeo de 10 s disponível</b><span>Pronto para enviar ao cliente</span></div>
           </div>
-          <div className="privacy-pill">Dados comerciais substituídos por exemplos</div>
+          <div className="privacy-pill">Ilustração demonstrativa</div>
         </div>
       </section>
 
-      <section className="section configurator-showcase">
+      <section className="section configurator-showcase" id="viabilidade">
         <div className="showcase-heading">
-          <div><div className="section-kicker">Configuração técnica</div><h2>Do briefing à solução<br />tecnicamente coerente.</h2></div>
-          <p>O configurador organiza aplicação, ambiente, distância de visualização, pitch e modelos disponíveis para transformar parâmetros técnicos em uma recomendação comercial.</p>
+          <div><div className="section-kicker">Viabilidade e retorno</div><h2>Mostre por que o<br />investimento se paga.</h2></div>
+          <p>Quem compra painel para vender mídia ou para atrair cliente pergunta pelo retorno. O simulador financeiro trabalha por tipo de mídia, e o ajuste comercial fecha numa conta só, com DRE e valor por m².</p>
         </div>
         <div className="config-layout">
           <div className="config-panel">
-            <div className="config-top"><b>Configurar projeto</b><span>ETAPA 4 DE 5</span></div>
-            <div className="config-progress"><i /><i /><i /><i /><i className="pending" /></div>
+            <div className="config-top"><b>Viabilidade do projeto</b><span>COMPOSIÇÃO DEMONSTRATIVA</span></div>
             <div className="config-grid">
               <div className="config-form">
-                <label>FINALIDADE</label><div className="choice-row"><span className="active">Publicidade</span><span>Institucional</span></div>
-                <label>AMBIENTE</label><div className="choice-row"><span>Indoor</span><span className="active">Outdoor</span></div>
-                <label>DISTÂNCIA PRINCIPAL</label><div className="field-fake">8 a 15 metros <b>⌄</b></div>
-                <label>MODELO RECOMENDADO</label><div className="model-row"><span>P4</span><span className="active">P5</span><span>P6</span></div>
+                <label>TIPO DE MÍDIA</label>
+                <div className="vertical-list">
+                  {verticals.map((item, index) => <span key={item} className={index === 0 ? "active" : ""}>{item}</span>)}
+                </div>
+                <label>RESULTADO MENSAL</label>
+                <div className="dre-bars">
+                  {([["Receita de mídia", 88], ["Custos operacionais", 34], ["Resultado", 54]] as const).map(([label, width]) => (
+                    <div key={label}><span>{label}</span><div><i style={{ width: `${width}%` }} /></div></div>
+                  ))}
+                </div>
               </div>
               <div className="summary-panel">
-                <small>RESUMO DO PROJETO</small><h3>Painel outdoor P5</h3>
-                <div><span>Dimensões</span><b>4,00 × 6,00 m</b></div>
-                <div><span>Área total</span><b>24,00 m²</b></div>
-                <div><span>Resolução estimada</span><b>1.200 × 800 px</b></div>
-                <div><span>Brilho recomendado</span><b>≥ 7.000 nits</b></div>
+                <small>NEGOCIAÇÃO</small><h3>Ajuste e DRE</h3>
+                <div><span>Valor do projeto</span><b>na proposta</b></div>
+                <div><span>Valor por m²</span><b>calculado</b></div>
+                <div><span>Margem</span><b>registrada</b></div>
+                <div><span>Parâmetros</span><b>salvos</b></div>
                 <hr />
-                <div className="investment"><span>Investimento demonstrativo</span><b>R$ —</b></div>
-                <button>Gerar ficha técnica <ArrowIcon /></button>
+                <div className="investment"><span>Mesma conta na tela e no PDF</span><b>Sem planilha paralela</b></div>
               </div>
             </div>
           </div>
           <div className="config-aside">
-            <span>01</span><h3>Critérios técnicos guiados</h3><p>Um roteiro claro reduz omissões no briefing e mantém a proposta alinhada à aplicação.</p>
-            <span>02</span><h3>Modelos comparáveis</h3><p>A recomendação pode ser analisada com alternativas de pitch e configuração.</p>
-            <span>03</span><h3>Contexto comercial preservado</h3><p>A configuração permanece ligada ao cliente, à oportunidade e às versões da proposta.</p>
+            <span>01</span><h3>Quatro tipos de mídia</h3><p>Rua urbana, rodovia, indoor de alto fluxo e varejo com uso próprio, cada um com suas premissas.</p>
+            <span>02</span><h3>Uma conta só</h3><p>Ajuste comercial, DRE e proposta usam os mesmos números, com os parâmetros da negociação salvos.</p>
+            <span>03</span><h3>Nota do ponto</h3><p>O estudo do local dá uma nota de 0 a 100 e mostra os pontos de interesse ao redor, para sustentar a escolha do endereço.</p>
           </div>
         </div>
       </section>
 
-      <section className="proposal-section" id="propostas">
+      <section className="proposal-section" id="engenharia">
         <div className="proposal-heading">
-          <div className="section-kicker light">Propostas completas</div>
-          <h2>Uma proposta que explica<br />antes de simplesmente precificar.</h2>
-          <p>Capa, solução recomendada, configuração técnica, investimento e comparativo entre modelos compõem uma apresentação pronta para conduzir a decisão.</p>
+          <div className="section-kicker light">Engenharia incluída</div>
+          <h2>Estrutura e técnica<br />resolvidas na proposta.</h2>
+          <p>Sem esperar o projetista para mostrar como o painel fica em pé. Cada tipo de instalação tem desenho com cotas, e a análise técnica revisa controle e carga antes de o documento sair.</p>
         </div>
-        <div className="proposal-composition">
-          <div className="proposal-page cover-page">
-            <div className="proposal-brand"><span>▣</span> LEDVision <b>PRO</b></div>
-            <small>PROPOSTA TÉCNICO-COMERCIAL</small>
-            <h3>Solução em painel<br />de LED outdoor</h3>
-            <p>Projeto demonstrativo · Agosto 2026</p>
-            <div className="cover-visual"><i /><i /><i /><i /></div>
-            <footer><span>Cliente demonstração</span><b>01</b></footer>
+        <div className="eng-grid">
+          <div className="eng-drawing" aria-label="Ilustração de desenho estrutural">
+            <div className="eng-title"><small>DESENHO ESTRUTURAL</small><b>Totem em mastro · vista frontal</b></div>
+            <div className="eng-canvas">
+              <div className="eng-panel" />
+              <div className="eng-mast" />
+              <div className="eng-base" />
+              <div className="eng-dim eng-dim-h"><span>altura</span></div>
+              <div className="eng-dim eng-dim-w"><span>largura do painel</span></div>
+            </div>
+            <div className="demo-stamp light" aria-hidden="true">DEMONSTRAÇÃO</div>
           </div>
-          <div className="proposal-page investment-page">
-            <small>CONFIGURAÇÃO E INVESTIMENTO</small><h3>Painel P5 Outdoor</h3>
-            <div className="spec-grid"><span>Dimensão<b>4,00 × 6,00 m</b></span><span>Área<b>24,00 m²</b></span><span>Formato<b>Horizontal</b></span><span>Aplicação<b>Publicidade</b></span></div>
-            <div className="investment-box"><span>INVESTIMENTO</span><b>Valor demonstrativo</b><small>Condições apresentadas na proposta</small></div>
-            <div className="proposal-lines"><i /><i /><i /><i /></div>
-            <footer><span>LEDVision PRO</span><b>03</b></footer>
-          </div>
-          <div className="proposal-page datasheet-page">
-            <small>COMPARATIVO TÉCNICO</small><h3>Escolha fundamentada</h3>
-            <div className="compare-head"><span>CRITÉRIO</span><b>P4</b><b className="recommended">P5</b><b>P6</b></div>
-            {["Distância visual", "Resolução", "Brilho", "Aplicação", "Investimento"].map((item, index) => <div className="compare-row" key={item}><span>{item}</span><i>{index === 0 ? "4 m+" : "•"}</i><i className="recommended">{index === 0 ? "5 m+" : "●"}</i><i>{index === 0 ? "6 m+" : "•"}</i></div>)}
-            <div className="recommendation"><span>RECOMENDAÇÃO</span><p>O modelo P5 oferece o melhor equilíbrio para o cenário demonstrado.</p></div>
-            <footer><span>LEDVision PRO</span><b>05</b></footer>
+          <div className="eng-list">
+            {engineeringItems.map(([title, text], index) => (
+              <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{text}</p></div></article>
+            ))}
           </div>
         </div>
-        <div className="proposal-caption"><span>COMPOSIÇÃO ANONIMIZADA</span><p>Dados de identificação, números de projeto e valores comerciais foram substituídos por conteúdo demonstrativo.</p></div>
       </section>
 
       <section className="section feature-matrix">
-        <div className="matrix-heading"><div><div className="section-kicker">Ambiente integrado</div><h2>O que acompanha<br />cada oportunidade.</h2></div><p>Recursos técnicos e comerciais ligados ao mesmo contexto — da primeira conversa à proposta final.</p></div>
+        <div className="matrix-heading"><div><div className="section-kicker">Tudo no mesmo projeto</div><h2>O que acompanha<br />cada oportunidade.</h2></div><p>Do primeiro contato ao contrato, os dados do projeto ficam ligados. Nada de copiar números de uma planilha para outra.</p></div>
         <div className="matrix-grid">
-          {featureList.map((feature, index) => <article key={feature}><span>{String(index + 1).padStart(2, '0')}</span><p>{feature}</p><CheckIcon /></article>)}
+          {featureList.map((feature, index) => <article key={feature}><span>{String(index + 1).padStart(2, "0")}</span><p>{feature}</p><CheckIcon /></article>)}
         </div>
       </section>
 
-      <section className="portfolio-section" id="experiencia">
-        <div className="portfolio-copy">
-          <div className="section-kicker light">Experiência de campo incorporada à plataforma</div>
-          <h2>Conhecimento real do mercado de LED.</h2>
-          <p>O portfólio apresenta a experiência aplicada que orienta a metodologia do LEDVision PRO. Ele demonstra domínio de aplicações, escalas e contextos — não uma lista de clientes do software.</p>
-          <div className="proof-stats"><article><strong>72+</strong><span>instalações apresentadas</span></article><article><strong>10</strong><span>estados</span></article><article><strong>5</strong><span>regiões</span></article></div>
-        </div>
-        <div className="portfolio-screen">
-          <div className="map-panel">
-            <div className="map-label"><small>PORTFÓLIO NACIONAL</small><h3>Presença em projetos pelo Brasil</h3></div>
-            <div className="brazil-map" aria-label="Representação visual do mapa do Brasil">
-              <i className="dot d1" /><i className="dot d2" /><i className="dot d3" /><i className="dot d4" /><i className="dot d5" /><i className="dot d6" /><i className="dot d7" />
-              <div className="map-shape"><span>BRASIL</span></div>
-            </div>
-          </div>
-          <div className="case-grid">
-            <article className="case-one"><div /><small>OUTDOOR</small><h3>Grande formato</h3><p>Mídia urbana e alta visibilidade.</p></article>
-            <article className="case-two"><div /><small>INDOOR</small><h3>Varejo e experiência</h3><p>Integração com arquitetura e conteúdo.</p></article>
-            <article className="case-three"><div /><small>CORPORATIVO</small><h3>Comunicação visual</h3><p>Projetos sob medida para cada ambiente.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section className="section process-section">
+      <section className="section process-section" id="como-funciona">
         <div className="process-heading"><div className="section-kicker">Como funciona</div><h2>Um único fluxo.<br />Quatro movimentos.</h2></div>
         <div className="process-list">{steps.map(([number, title, text]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div><i>↗</i></article>)}</div>
+      </section>
+
+      <section className="plans-section" id="planos">
+        <div className="plans-heading">
+          <div className="section-kicker light">Planos</div>
+          <h2>Comece com um piloto de 21 dias.</h2>
+          <p>No piloto, a sua equipe usa a plataforma com a sua marca em projetos reais. Se você contratar, o valor do piloto é abatido da implantação. A contratação é feita com a nossa equipe.</p>
+        </div>
+        <div className="plans-grid">
+          {plans.map((plan) => (
+            <article key={plan.name} className={plan.highlight ? "plan highlight" : "plan"}>
+              {plan.highlight && <em>Mais procurado</em>}
+              <h3>{plan.name}</h3>
+              <small>{plan.audience}</small>
+              <div className="plan-price">{plan.prefix && <i>{plan.prefix}</i>}<b>{plan.price}</b><span>{plan.note}</span></div>
+              <ul>{plan.features.map((feature) => <li key={feature}><CheckIcon /> {feature}</li>)}</ul>
+              <a className={plan.highlight ? "button primary" : "button secondary"} href={planUrl(plan.name)} target="_blank" rel="noreferrer">{plan.cta} <ArrowIcon /></a>
+            </article>
+          ))}
+        </div>
+        <div className="plans-events"><b>Trabalha com eventos?</b><span>Há uma trilha própria para eventos, com box truss calculado pelas peças do catálogo. Valores em conversa com a equipe.</span><a href={planUrl("Eventos")} target="_blank" rel="noreferrer">Falar sobre Eventos <ArrowIcon /></a></div>
       </section>
 
       <section className="final-cta" id="contato">
@@ -309,21 +311,22 @@ export default function Home() {
         <div className="cta-orbit orbit-two" aria-hidden="true" />
         <div className="final-cta-content">
           <div className="section-kicker light">Conheça o LEDVision PRO</div>
-          <h2>Transforme seu processo comercial em uma vantagem.</h2>
-          <p>Veja como a plataforma pode organizar clientes, projetos, propostas e próximos passos da sua operação.</p>
+          <h2>Monte a próxima proposta com a sua marca.</h2>
+          <p>Peça o piloto de 21 dias e use a plataforma num projeto real da sua carteira.</p>
           <div className="hero-actions centered">
-            <a className="button primary" href={whatsappUrl} target="_blank" rel="noreferrer">Falar no WhatsApp <ArrowIcon /></a>
-            <a className="button secondary" href="mailto:faleconosco@inguz.com.br">Enviar e-mail</a>
+            <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">Pedir o piloto <ArrowIcon /></a>
+            <a className="button secondary" href={whatsappUrl} target="_blank" rel="noreferrer">Tirar dúvidas no WhatsApp</a>
           </div>
-          <a className="direct-access" href={appUrl} target="_blank" rel="noreferrer">Já conhece? Acessar a plataforma <ArrowIcon /></a>
+          <p className="cta-email">Prefere e-mail? Escreva para <a href={emailUrl}>comercial@ivmsbrasil.com.br</a>.</p>
+          <a className="direct-access" href={appUrl} target="_blank" rel="noreferrer">Já tem acesso? Entrar na plataforma <ArrowIcon /></a>
         </div>
       </section>
 
       <footer className="site-footer">
-        <div className="footer-brand"><img src="/ledvision-logo.png" alt="LED Vision Pro" /><p>Inteligência em mídia digital outdoor.</p></div>
-        <div className="footer-links"><b>NAVEGAÇÃO</b><a href="#plataforma">Plataforma</a><a href="#comercial">Gestão comercial</a><a href="#propostas">Propostas</a><a href="#experiencia">Experiência</a></div>
-        <div className="footer-contact"><b>CONTATO</b><a href="tel:+5551993461171">+55 51 99346-1171</a><a href="mailto:faleconosco@inguz.com.br">faleconosco@inguz.com.br</a></div>
-        <div className="footer-bottom"><span>© 2026 LEDVision PRO</span><span>Uma solução Inguz</span></div>
+        <div className="footer-brand"><img src="/ledvision-logo.png" alt="LED Vision Pro" /><p>Proposta, simulação e viabilidade para quem vende painel de LED.</p></div>
+        <div className="footer-links"><b>NAVEGAÇÃO</b><a href="#marca">Sua marca</a><a href="#simulacao">Simulação</a><a href="#viabilidade">Viabilidade</a><a href="#planos">Planos</a></div>
+        <div className="footer-contact"><b>CONTATO</b><a href="tel:+5551993461171">+55 51 99346-1171</a><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a><a href={emailUrl}>comercial@ivmsbrasil.com.br</a></div>
+        <div className="footer-bottom"><span>© 2026 LEDVision PRO</span><span>Uma solução IVMS</span></div>
       </footer>
 
       <a className="whatsapp-float" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Falar com o LEDVision PRO pelo WhatsApp"><span>WhatsApp</span><b>↗</b></a>
