@@ -1,6 +1,6 @@
 const whatsappBase = "https://wa.me/5551993461171?text=";
 const whatsappDemoUrl =
-  whatsappBase + encodeURIComponent("Olá! Quero um piloto de 21 dias do LEDVision PRO para a minha empresa.");
+  whatsappBase + encodeURIComponent("Olá! Quero agendar uma demonstração do LEDVision PRO para a minha empresa.");
 const emailUrl = "mailto:comercial@ivmsbrasil.com.br?subject=" + encodeURIComponent("LEDVision PRO");
 const whatsappUrl = whatsappBase + encodeURIComponent("Olá! Quero conhecer melhor o LEDVision PRO.");
 const appUrl = "https://led-vision-pro2.vercel.app/";
@@ -64,20 +64,23 @@ const featureList = [
 
 const plans = [
   {
-    name: "Piloto de 21 dias",
-    audience: "Para testar num projeto real da sua carteira",
-    price: "R$ 1.500",
-    note: "pagamento único",
-    features: ["Plataforma completa com a sua marca", "Até 15 projetos no período", "Valor abatido da implantação se você contratar"],
-    cta: "Quero o piloto",
+    name: "Demonstração guiada",
+    audience: "Para ver a plataforma num projeto da sua carteira",
+    price: "Sem custo",
+    note: "agendada com a equipe",
+    features: ["Configuração, simulação e viabilidade montadas ao vivo", "Proposta em PDF gerada na hora", "Conduzida pela nossa equipe"],
+    cta: "Agendar a demonstração",
   },
   {
     name: "Plano Profissional",
-    audience: "Revendas e integradores com equipe comercial",
-    prefix: "a partir de",
-    price: "R$ 1.190",
+    audience: "Distribuidores, revendas e integradores com equipe comercial",
+    price: "R$ 2.990",
     note: "/mês",
-    features: ["5 usuários incluídos", "Implantação com a sua marca e o seu catálogo", "Todos os recursos da plataforma"],
+    features: [
+      "5 usuários incluídos, R$ 290 por usuário extra",
+      "Implantação de R$ 9.000 em até 3 vezes, com a sua marca e o seu catálogo",
+      "Todos os recursos, em contrato de 12 meses",
+    ],
     highlight: true,
     cta: "Quero este plano",
   },
@@ -115,14 +118,14 @@ export default function Home() {
         <div className="hero-glow hero-glow-cyan" aria-hidden="true" />
         <div className="hero-glow hero-glow-orange" aria-hidden="true" />
         <div className="hero-copy">
-          <div className="eyebrow"><span /> Para revendas e integradores de painel de LED</div>
+          <div className="eyebrow"><span /> Para distribuidores, revendas e integradores de painel de LED</div>
           <h1>Sua proposta de LED, com a sua marca,<br /><em>pronta para fechar.</em></h1>
           <p>
             O LEDVision PRO monta a configuração técnica, simula o painel na fachada do cliente, mostra a viabilidade do investimento e entrega a proposta em PDF com o logotipo da sua empresa. Você compete com argumento, não só com preço.
           </p>
           <div className="hero-actions">
             <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">
-              Pedir um piloto de 21 dias <ArrowIcon />
+              Agendar uma demonstração <ArrowIcon />
             </a>
             <a className="button secondary" href="#como-funciona">Ver como funciona</a>
           </div>
@@ -288,8 +291,8 @@ export default function Home() {
       <section className="plans-section" id="planos">
         <div className="plans-heading">
           <div className="section-kicker light">Planos</div>
-          <h2>Comece com um piloto de 21 dias.</h2>
-          <p>No piloto, a sua equipe usa a plataforma com a sua marca em projetos reais. Se você contratar, o valor do piloto é abatido da implantação. A contratação é feita com a nossa equipe.</p>
+          <h2>Veja a plataforma num projeto seu.</h2>
+          <p>Na demonstração, a nossa equipe monta ao vivo a configuração, a simulação e a viabilidade de um projeto da sua carteira, até a proposta em PDF. A contratação é feita com a nossa equipe.</p>
         </div>
         <div className="plans-grid">
           {plans.map((plan) => (
@@ -297,7 +300,7 @@ export default function Home() {
               {plan.highlight && <em>Mais procurado</em>}
               <h3>{plan.name}</h3>
               <small>{plan.audience}</small>
-              <div className="plan-price">{plan.prefix && <i>{plan.prefix}</i>}<b>{plan.price}</b><span>{plan.note}</span></div>
+              <div className="plan-price"><b>{plan.price}</b><span>{plan.note}</span></div>
               <ul>{plan.features.map((feature) => <li key={feature}><CheckIcon /> {feature}</li>)}</ul>
               <a className={plan.highlight ? "button primary" : "button secondary"} href={planUrl(plan.name)} target="_blank" rel="noreferrer">{plan.cta} <ArrowIcon /></a>
             </article>
@@ -312,9 +315,9 @@ export default function Home() {
         <div className="final-cta-content">
           <div className="section-kicker light">Conheça o LEDVision PRO</div>
           <h2>Monte a próxima proposta com a sua marca.</h2>
-          <p>Peça o piloto de 21 dias e use a plataforma num projeto real da sua carteira.</p>
+          <p>Agende a demonstração e veja a plataforma montar a proposta de um projeto da sua carteira.</p>
           <div className="hero-actions centered">
-            <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">Pedir o piloto <ArrowIcon /></a>
+            <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">Agendar a demonstração <ArrowIcon /></a>
             <a className="button secondary" href={whatsappUrl} target="_blank" rel="noreferrer">Tirar dúvidas no WhatsApp</a>
           </div>
           <p className="cta-email">Prefere e-mail? Escreva para <a href={emailUrl}>comercial@ivmsbrasil.com.br</a>.</p>

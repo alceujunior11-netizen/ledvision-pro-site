@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "LEDVision PRO | Proposta de painel de LED com a marca da sua empresa",
   description:
-    "Configuração técnica, simulação na fachada, viabilidade e proposta em PDF com o logotipo da sua empresa. Para revendas e integradores de painel de LED.",
+    "Configuração técnica, simulação na fachada, viabilidade e proposta em PDF com o logotipo da sua empresa. Para distribuidores, revendas e integradores de painel de LED.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
