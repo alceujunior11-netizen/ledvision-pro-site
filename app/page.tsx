@@ -1,6 +1,7 @@
 const whatsappBase = "https://wa.me/5551993461171?text=";
 const whatsappDemoUrl =
   whatsappBase + encodeURIComponent("Olá! Quero um acesso de teste de 21 dias ao LEDVision PRO para a minha empresa.");
+const emailUrl = "mailto:comercial@ivmsbrasil.com.br?subject=" + encodeURIComponent("LEDVision PRO");
 const whatsappUrl = whatsappBase + encodeURIComponent("Olá! Quero conhecer melhor o LEDVision PRO.");
 const appUrl = "https://led-vision-pro2.vercel.app/";
 
@@ -294,6 +295,7 @@ export default function Home() {
             <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">Pedir acesso de teste <ArrowIcon /></a>
             <a className="button secondary" href={whatsappUrl} target="_blank" rel="noreferrer">Tirar dúvidas no WhatsApp</a>
           </div>
+          <p className="cta-email">Prefere e-mail? Escreva para <a href={emailUrl}>comercial@ivmsbrasil.com.br</a>.</p>
           <a className="direct-access" href={appUrl} target="_blank" rel="noreferrer">Já tem acesso? Entrar na plataforma <ArrowIcon /></a>
         </div>
       </section>
@@ -301,7 +303,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-brand"><img src="/ledvision-logo.png" alt="LED Vision Pro" /><p>Proposta, simulação e viabilidade para quem vende painel de LED.</p></div>
         <div className="footer-links"><b>NAVEGAÇÃO</b><a href="#marca">Sua marca</a><a href="#simulacao">Simulação</a><a href="#viabilidade">Viabilidade</a><a href="#planos">Planos</a></div>
-        <div className="footer-contact"><b>CONTATO</b><a href="tel:+5551993461171">+55 51 99346-1171</a><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></div>
+        <div className="footer-contact"><b>CONTATO</b><a href="tel:+5551993461171">+55 51 99346-1171</a><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a><a href={emailUrl}>comercial@ivmsbrasil.com.br</a></div>
         <div className="footer-bottom"><span>© 2026 LEDVision PRO</span><span>Uma solução IVMS</span></div>
       </footer>
 

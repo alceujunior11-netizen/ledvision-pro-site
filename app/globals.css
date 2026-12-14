@@ -351,3 +351,5 @@ main { overflow: hidden; }
   .plans-events a { margin-left: 0; }
   .dre-bars > div { grid-template-columns: 95px 1fr; }
 }
+.cta-email { margin: 18px 0 0; font-size: 15px; opacity: .85; }
+.cta-email a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
