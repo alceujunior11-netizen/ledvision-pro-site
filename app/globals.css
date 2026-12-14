@@ -315,7 +315,7 @@ main { overflow: hidden; }
 .plans-heading { max-width: 760px; }
 .plans-heading h2 { margin: 0; font-size: clamp(39px, 4.7vw, 64px); line-height: 1.055; letter-spacing: -.047em; font-weight: 610; }
 .plans-heading p { margin: 25px 0 0; color: #8fa0b4; font-size: 14px; line-height: 1.8; }
-.plans-grid { margin-top: 60px; display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.plans-grid { margin-top: 60px; display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
 .plan { padding: 26px 22px; position: relative; display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(255,255,255,.03); }
 .plan.highlight { border-color: var(--orange); background: rgba(223,133,46,.08); }
 .plan > em { position: absolute; top: -11px; left: 22px; padding: 4px 10px; border-radius: 20px; background: var(--orange); font-size: 8px; font-style: normal; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
@@ -336,7 +336,6 @@ main { overflow: hidden; }
   .proposal-page.wl-cover { width: 360px; }
   .sim-composition { max-width: 850px; }
   .eng-grid { grid-template-columns: 1fr; }
-  .plans-grid { grid-template-columns: repeat(2,1fr); }
 }
 
 @media (max-width: 760px) {
@@ -353,3 +352,4 @@ main { overflow: hidden; }
 }
 .cta-email { margin: 18px 0 0; font-size: 15px; opacity: .85; }
 .cta-email a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.plan-price i { display: block; margin-bottom: 2px; color: #8fa0b5; font-size: 11px; font-style: normal; }

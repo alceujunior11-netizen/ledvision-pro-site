@@ -1,6 +1,6 @@
 const whatsappBase = "https://wa.me/5551993461171?text=";
 const whatsappDemoUrl =
-  whatsappBase + encodeURIComponent("Olá! Quero um acesso de teste de 21 dias ao LEDVision PRO para a minha empresa.");
+  whatsappBase + encodeURIComponent("Olá! Quero um piloto de 21 dias do LEDVision PRO para a minha empresa.");
 const emailUrl = "mailto:comercial@ivmsbrasil.com.br?subject=" + encodeURIComponent("LEDVision PRO");
 const whatsappUrl = whatsappBase + encodeURIComponent("Olá! Quero conhecer melhor o LEDVision PRO.");
 const appUrl = "https://led-vision-pro2.vercel.app/";
@@ -63,10 +63,32 @@ const featureList = [
 ];
 
 const plans = [
-  { name: "Free", audience: "Para conhecer a plataforma", price: "R$ 0", note: "", features: ["Configurador básico", "1 projeto de simulação"] },
-  { name: "Essentials", audience: "Autônomos e revendas pequenas", price: "R$ 97", note: "/mês", features: ["Projetos ilimitados", "Simulação financeira completa", "Relatórios em PDF"] },
-  { name: "Professional", audience: "Integradores e gestores de mídia", price: "R$ 197", note: "/mês", features: ["Tudo do Essentials", "Diagnóstico de viabilidade", "Comparativo de fornecedores"], highlight: true },
-  { name: "Enterprise", audience: "Redes de mídia e operações maiores", price: "R$ 497", note: "/mês ou sob consulta", features: ["Tudo do Professional", "Múltiplos usuários", "Dashboards avançados", "Suporte prioritário"] },
+  {
+    name: "Piloto de 21 dias",
+    audience: "Para testar num projeto real da sua carteira",
+    price: "R$ 1.500",
+    note: "pagamento único",
+    features: ["Plataforma completa com a sua marca", "Até 15 projetos no período", "Valor abatido da implantação se você contratar"],
+    cta: "Quero o piloto",
+  },
+  {
+    name: "Plano Profissional",
+    audience: "Revendas e integradores com equipe comercial",
+    prefix: "a partir de",
+    price: "R$ 1.190",
+    note: "/mês",
+    features: ["5 usuários incluídos", "Implantação com a sua marca e o seu catálogo", "Todos os recursos da plataforma"],
+    highlight: true,
+    cta: "Quero este plano",
+  },
+  {
+    name: "Operação expandida",
+    audience: "Equipes maiores e operações com várias praças",
+    price: "Sob consulta",
+    note: "",
+    features: ["Mais usuários", "Catálogos maiores e integrações", "Treinamento e suporte ampliados"],
+    cta: "Falar com a equipe",
+  },
 ];
 
 export default function Home() {
@@ -100,7 +122,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">
-              Pedir acesso de teste de 21 dias <ArrowIcon />
+              Pedir um piloto de 21 dias <ArrowIcon />
             </a>
             <a className="button secondary" href="#como-funciona">Ver como funciona</a>
           </div>
@@ -266,8 +288,8 @@ export default function Home() {
       <section className="plans-section" id="planos">
         <div className="plans-heading">
           <div className="section-kicker light">Planos</div>
-          <h2>Comece com 21 dias de teste.</h2>
-          <p>Valores de referência. A assinatura é ativada com a nossa equipe, que libera o acesso de teste com dados de demonstração para você montar a primeira proposta.</p>
+          <h2>Comece com um piloto de 21 dias.</h2>
+          <p>No piloto, a sua equipe usa a plataforma com a sua marca em projetos reais. Se você contratar, o valor do piloto é abatido da implantação. A contratação é feita com a nossa equipe.</p>
         </div>
         <div className="plans-grid">
           {plans.map((plan) => (
@@ -275,13 +297,13 @@ export default function Home() {
               {plan.highlight && <em>Mais procurado</em>}
               <h3>{plan.name}</h3>
               <small>{plan.audience}</small>
-              <div className="plan-price"><b>{plan.price}</b><span>{plan.note}</span></div>
+              <div className="plan-price">{plan.prefix && <i>{plan.prefix}</i>}<b>{plan.price}</b><span>{plan.note}</span></div>
               <ul>{plan.features.map((feature) => <li key={feature}><CheckIcon /> {feature}</li>)}</ul>
-              <a className={plan.highlight ? "button primary" : "button secondary"} href={planUrl(plan.name)} target="_blank" rel="noreferrer">Quero este plano <ArrowIcon /></a>
+              <a className={plan.highlight ? "button primary" : "button secondary"} href={planUrl(plan.name)} target="_blank" rel="noreferrer">{plan.cta} <ArrowIcon /></a>
             </article>
           ))}
         </div>
-        <div className="plans-events"><b>Trabalha com eventos?</b><span>A trilha de Eventos tem teste grátis e plano próprio de R$ 147/mês.</span><a href={planUrl("Eventos")} target="_blank" rel="noreferrer">Falar sobre Eventos <ArrowIcon /></a></div>
+        <div className="plans-events"><b>Trabalha com eventos?</b><span>Há uma trilha própria para eventos, com box truss calculado pelas peças do catálogo. Valores em conversa com a equipe.</span><a href={planUrl("Eventos")} target="_blank" rel="noreferrer">Falar sobre Eventos <ArrowIcon /></a></div>
       </section>
 
       <section className="final-cta" id="contato">
@@ -290,9 +312,9 @@ export default function Home() {
         <div className="final-cta-content">
           <div className="section-kicker light">Conheça o LEDVision PRO</div>
           <h2>Monte a próxima proposta com a sua marca.</h2>
-          <p>Peça o acesso de teste e use a plataforma num projeto real da sua carteira.</p>
+          <p>Peça o piloto de 21 dias e use a plataforma num projeto real da sua carteira.</p>
           <div className="hero-actions centered">
-            <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">Pedir acesso de teste <ArrowIcon /></a>
+            <a className="button primary" href={whatsappDemoUrl} target="_blank" rel="noreferrer">Pedir o piloto <ArrowIcon /></a>
             <a className="button secondary" href={whatsappUrl} target="_blank" rel="noreferrer">Tirar dúvidas no WhatsApp</a>
           </div>
           <p className="cta-email">Prefere e-mail? Escreva para <a href={emailUrl}>comercial@ivmsbrasil.com.br</a>.</p>
