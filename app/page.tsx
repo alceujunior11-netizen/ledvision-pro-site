@@ -3,7 +3,7 @@ const whatsappDemoUrl =
   whatsappBase + encodeURIComponent("Olá! Quero agendar uma demonstração do LEDVision PRO para a minha empresa.");
 const emailUrl = "mailto:comercial@ivmsbrasil.com.br?subject=" + encodeURIComponent("LEDVision PRO");
 const whatsappUrl = whatsappBase + encodeURIComponent("Olá! Quero conhecer melhor o LEDVision PRO.");
-const appUrl = "https://led-vision-pro2.vercel.app/";
+const appUrl = "https://lvp.traviaxis.com/";
 
 function planUrl(planName: string) {
   return whatsappBase + encodeURIComponent(`Olá! Tenho interesse no plano ${planName} do LEDVision PRO.`);
